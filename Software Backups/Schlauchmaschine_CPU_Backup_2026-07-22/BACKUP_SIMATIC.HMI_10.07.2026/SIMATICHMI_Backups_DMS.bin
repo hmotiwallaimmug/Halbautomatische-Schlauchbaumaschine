@@ -1,0 +1,4 @@
+<DirectoryMappingService>
+	<DirectoryPath>SIMATIC.HMI\Backup</DirectoryPath>
+	<Type>SIMATIC HMI Panels</Type>
+</DirectoryMappingService>
