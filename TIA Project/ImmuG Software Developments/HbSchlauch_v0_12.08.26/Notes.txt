@@ -1,0 +1,7 @@
+Lastly edited HMI & PLC Code
+
+HMI Updated with added functionality : RESET parameters but have problems
+
+So far reset is not working well and some more functionality in "programme einstellung" not working normal as it should.
+
+Problemsss!!!!!!!!!!!!!!!!!!!!!!!!!!!!

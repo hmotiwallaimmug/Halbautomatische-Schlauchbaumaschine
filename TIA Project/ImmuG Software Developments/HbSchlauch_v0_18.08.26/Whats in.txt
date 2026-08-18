@@ -1,0 +1,5 @@
+Lastly edited HMI & PLC Code
+
+HMI Updated with added functionality : RESET parameters, Improved User Experience of pages (Admin access, Start page, Parameter page (Turm einstellungen Seite))
+
+So far everything working normal as it should.
