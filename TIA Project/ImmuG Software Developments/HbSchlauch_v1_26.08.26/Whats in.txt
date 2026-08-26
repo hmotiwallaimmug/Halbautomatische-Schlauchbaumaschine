@@ -1,0 +1,19 @@
+Lastly edited PLC Code
+
+Updated program block: FB8_Schnellauswahlen_Berechnungnen
+
+Updated networks within FB8_Schnellauswahlen_Berechnungnen: modified Network 20, 21 & Created Network 11
+
+Improved features by modifications: Bindeauffahren overlapping and related calculations 
+
+So far everything working normal as it should.
+
+
+
++ Added :
+
+New Networks : 12 
+
+Improved features by modifications: Bindeabwickeln (PLC code & HMI page & Wrong powertag was used earlier that is now corrected also there was no tag connection btween plc and hmi for abwickeln network) overlapping and related calculations. 
+
+Modified networks: 20, 21 for abwickeln network integration.
