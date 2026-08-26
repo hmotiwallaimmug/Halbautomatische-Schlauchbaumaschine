@@ -134,7 +134,6 @@ Contains the Siemens automation project.
 Software:
 
 - Siemens TIA Portal V19
-- STEP 7 Professional
 - WinCC Professional
 
 Project contents include:
@@ -155,7 +154,6 @@ Project contents include:
 Engineering Software
 
 - Siemens TIA Portal V19
-- STEP 7 Professional
 - WinCC Professional
 
 ---
@@ -198,80 +196,6 @@ New Machine Functions
 v2.0.0
 Major Machine Revision
 ```
-
----
-
-# Engineering Workflow
-
-For every engineering modification:
-
-1. Backup the existing TIA Portal project.
-2. Create a new software version.
-3. Perform software modifications.
-4. Test changes on the machine.
-5. Validate machine functionality.
-6. Document all modifications.
-7. Commit the updated project.
-
----
-
-# Commit Message Examples
-
-```
-Updated HMI alarm handling
-
-Optimized cylinder sequence
-
-Improved manual mode
-
-Added sensor diagnostics
-
-Modified PLC safety logic
-
-Updated machine documentation
-
-Updated electrical drawings
-
-Added commissioning notes
-```
-
----
-
-# Backup Policy
-
-Before any major modification:
-
-- Backup TIA Portal Project
-- Backup HMI Project
-- Save project archive
-- Preserve previous software version
-- Document software changes
-
-Never overwrite an existing validated project.
-
----
-
-# Documentation Standards
-
-Whenever possible, document:
-
-- Purpose of modification
-- Date
-- Software version
-- Engineer
-- Machine status
-- Test results
-- Known limitations
-
----
-
-# Engineering Notes
-
-Always verify software changes before deployment.
-
-Never modify the production software without creating a backup.
-
-All software modifications should be traceable and documented.
 
 ---
 
