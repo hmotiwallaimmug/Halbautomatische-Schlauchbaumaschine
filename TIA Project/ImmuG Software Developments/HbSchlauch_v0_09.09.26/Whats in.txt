@@ -1,0 +1,3 @@
+Flanschbau Program completely working. (#without joy stick control only with bandleister & "ghostrun" problem: when the dorn in active and maske is changed from "Flanschbau" to "Gummi" or anyother program from "Programm Vorwahl" & then returned back to "Flaschbau" the dorn gets activated from where it stopped. - This ghost problem exist only when the the bandleister is not stopped and the program is changed)
+
+

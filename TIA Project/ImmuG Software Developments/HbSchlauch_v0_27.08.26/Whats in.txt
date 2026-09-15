@@ -1,0 +1,10 @@
+Working on new program (dornvorbereitung)
+
+#neu developments - 01.09.2026
+
+"DB3_Daten an HMI".Programme.RM_BA_Flanschbau           ---(Process Tag)
+
+#neu dev: added "DB3_Daten an HMI".Programme.RM_BA_Flanschbau - 01.09.2026
+
+
+- Only program within system body created (that too with bugs***). the functionality not started.

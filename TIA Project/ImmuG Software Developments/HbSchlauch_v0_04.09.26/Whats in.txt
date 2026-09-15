@@ -1,0 +1,26 @@
+made changes to programs: Dornantrieb FB10 (the flange construction works but bandliester doesn't reverse the drehwechsel. Drehwechsel is only possible with manually by joy stick/main hmi panel buttons)
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Prompt followed: 
+
+Good, that confirms the physical layout — two separate bars (front/rear, for operator access from either end of the machine), each with its own left/right contact, not two duplicate direction-pairs. That's actually good news for the fix.
+
+## This doesn't change the wiring — it confirms it
+
+Look back at the *original* Network 11: the front bar (`SL1_li`/`SL1_re`) and rear bar (`SL2_li`/`SL2_re`) are each wired as `Leiste1`/`Leiste2` into their **own separate `FB200_Schalterleiste` call**, but **both calls write to the same shared variables** (`#Start_vorwärts_GL`/`#Start_rückwärts_GL`). That only makes sense if `li` means the same direction on both bars, and `re` means the same direction on both bars — otherwise pressing "left" on the front bar and "left" on the rear bar would sometimes mean opposite things, which would make the original Gleichlauf logic incoherent. So the design already assumes: `li` = one consistent direction (front and rear), `re` = the other consistent direction (front and rear).
+
+That means my proposed fix is exactly right as-is:
+```
+#Start_vorwärts_FS := #Start_vorwärts_GL     (front-left OR rear-left)
+#Start_rückwärts_FS := #Start_rückwärts_GL    (front-right OR rear-right)
+```
+— combining "left" from whichever bar the operator is standing at, and same for "right."
+
+## What's still worth confirming before commissioning
+
+The naming tells us *which contact belongs to which bar*, but not *which contact means forward vs. backward* — `li`/`re` describe the physical push direction, not `vorwärts`/`rückwärts` directly. Since I don't have visibility into `FB200`'s internal logic (whether `Leiste1`→`vorwaerts` or `Leiste1`→`zurueck`), I'd suggest:
+
+1. Wire it as above with your best guess at the mapping (`li`→`vorwärts` is the natural reading, matching `Leiste1`→`vorwaerts` convention).
+2. Test live with the Dorn at low speed / no material: push front-left, confirm it's actually turning the direction you expect (vorwärts). If it's reversed, just swap which contact feeds which `_FS` variable — a one-line change, no logic restructuring needed.
+
+Once that's confirmed correct, you're done with this feature — Freigabe, Reset_0-independence, and direction should all behave properly in Flanschbau mode without touching Gleichlauf at all.
