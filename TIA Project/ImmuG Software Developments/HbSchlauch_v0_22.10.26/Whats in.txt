@@ -1,0 +1,18 @@
+DriveSync setup
+
+New communication blocks
+
+Brief: what you have done so far
+What SEW asked for (email)	
+1. Drives talk to the PLC with the DriveSync module (6 process-data words)
+2. Control the module from the PLC, Dorn as master and Wagen as slave	
+3. Write the gear factors via the parameter channel, indexes 11116 and 11117	
+4. Calculate the weighting	
+
+
+
+What you did in TIA	
+1. 3 PD modules replaced by 6 PD modules. Dorn HW ID 313, Wagen HW ID 311.	
+2. SEW’s example block FC244 copied in. It replaces the FC196 call in FB10 Network 60 (Dorn) and the FC197 call in FB12 Network 27 (Wagen). FC196/FC197 stay, because the Schwenkantrieb still uses them.	
+3. SEW’s example FB111 copied in, with data blocks. Two calls in OB1, one per index, both to the Wagen. FB_GF_Senden sends both numbers in order.	
+4. GF Master & Slave Values still remaining	

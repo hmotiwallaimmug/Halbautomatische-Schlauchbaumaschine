@@ -1,0 +1,4 @@
+Dorn UM is taken from first Dorn NW.
+
+Error corrected - The flanschbau program is added into program Allgemein in order to bring it into program_auto_rm mode.
+

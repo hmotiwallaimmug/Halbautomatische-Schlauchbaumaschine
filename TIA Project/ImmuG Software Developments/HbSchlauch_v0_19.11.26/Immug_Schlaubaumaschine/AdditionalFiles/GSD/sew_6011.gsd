@@ -1,0 +1,1070 @@
+;
+; GSD file for SEW drive inverters with DPV1 Profibus Firmware:
+;       - GenC
+;
+;
+; Version:       V1.00
+; Release Date:  30.03.2020
+;
+;
+; SEW-EURODRIVE
+; Technical support Electronics:
+;     76642 Bruchsal
+;     Tel: 08007394357
+;
+;
+; This GSD file uses additional files:
+;          sew6011n.bmp
+;          sew6011s.bmp
+;          sew6011n.dib
+;          sew6011s.dib
+;
+;
+; GSD syntax is checked with
+;     - GSD Editor V5.1 (Profibus User Group)
+;     - HWKonfig TIA Portal 15.1 (Siemens)
+;
+;
+; File version history:
+; ---------------------
+;
+;
+;   V0.01 / 14.07.2014
+;     1st Release
+;   V0.02 /30.01.2020
+;     Deleted Safety Modul
+;   V1.00 /30.03.2020
+;     New Revision V1.00
+;   V1.01 /29.04.2020
+;     Textupdate
+;
+;------------------------------------------------------------------------------
+; The latest version of this GSD file can be downloaded from the SEW homepage,
+; URL http://www.SEW-EURODRIVE.de.
+;
+;===========================================================================
+;
+;
+#Profibus_DP
+;===============================================================================
+; General DP Key Words
+;===============================================================================
+GSD_Revision         = 5                  ;M
+Vendor_Name          = "SEW-EURODRIVE"    ;M
+Model_Name           = "MDX90A + CFP21A"  ;M
+Revision             = "V1.00"            ;M
+Ident_Number         = 0x6011             ;M
+Protocol_Ident       = 0                  ;M
+Station_Type         = 0                  ;M
+Hardware_Release     ="10"                ;M
+Software_Release     ="1.00"              ;M
+Info_Text ="GSD V1.00 for MDX90A + CFP21A"
+9.6_supp = 1
+19.2_supp = 1
+31.25_supp = 1
+45.45_supp = 1
+93.75_supp = 1
+187.5_supp = 1
+500_supp = 1
+1.5M_supp = 1
+3M_supp = 1
+6M_supp = 1
+12M_supp = 1
+MaxTsdr_9.6 = 60
+MaxTsdr_19.2 = 60
+MaxTsdr_31.25 = 60
+MaxTsdr_45.45 = 60
+MaxTsdr_93.75 = 60
+MaxTsdr_187.5 = 60
+MaxTsdr_500 = 100
+MaxTsdr_1.5M = 150
+MaxTsdr_3M = 250
+MaxTsdr_6M = 450
+MaxTsdr_12M = 800
+Repeater_Ctrl_Sig = 2
+Implementation_Type  = "netX"
+Bitmap_Device        = "sew6011n"
+Bitmap_Diag          = "sew6011s"
+
+;===============================================================================
+; Basic DP-Slave Related Key Words
+;===============================================================================
+Freeze_Mode_supp = 1
+Sync_Mode_supp = 1
+Auto_Baud_supp = 1
+Set_Slave_Add_supp = 0
+Min_Slave_Intervall = 6
+Modular_Station = 1
+Fail_Safe = 1
+Max_Diag_Data_Len = 244
+Slave_Family=1@MOVI-C MOVIDRIVE
+
+;===============================================================================
+; DPV1 definitions
+;===============================================================================
+DPV1_Slave                = 1
+C1_Read_Write_supp        = 1
+C1_Max_Data_Len           = 240
+C1_Response_Timeout       = 300
+C1_Read_Write_required    = 0
+
+C2_Read_Write_supp        = 1
+C2_Max_Data_Len           = 240
+C2_Response_Timeout       = 300
+C2_Max_Count_Channels     = 1 ;2
+C2_Read_Write_required    = 0
+
+Max_Initiate_PDU_Length   = 64
+
+; Alarm
+Extra_Alarm_SAP_supp      = 0
+Alarm_Sequence_Mode_Count = 2
+Alarm_Type_Mode_supp      = 1
+
+Diagnostic_Alarm_supp     = 1
+Process_Alarm_supp        = 0
+Pull_Plug_Alarm_supp      = 0
+Status_Alarm_supp         = 0
+Update_Alarm_supp         = 0
+Manufacturer_Specific_Alarm_supp = 0
+
+Publisher_supp            = 1
+Ident_Maintenance_supp    = 1
+
+
+DPV1_Data_Types           = 1
+WD_Base_1ms_supp          = 1
+Check_Cfg_Mode            = 0
+
+
+Max_User_Prm_Data_Len = 52
+Ext_User_Prm_Data_Const(0) = 0x00,0x00,0x00
+
+
+;Alarm-Block
+UnitDiagType      = 1
+
+;---AUTO_MERGE_TAG_START_EXTERNALTEXT_EN--
+;=======================================================
+; PROFIsafe modulestatus (acc. PROFIsafe profile) LANG=EN [auto generated with GsdBuilder.groovy]
+;=======================================================
+;X_Unit_Diag_Area=24-31
+;X_Unit_Diag_Area_End
+
+;=======================================================
+; PROFIsafe modulestatus (manufacturer (SEW) specific) LANG=EN [auto generated with GsdBuilder.groovy]
+;=======================================================
+X_Unit_Diag_Area=32-47
+X_Value(0)="No fault"
+X_Value_Help(0)="-"
+X_Value(256)="Output stage monitoring"
+X_Value_Help(256)="-"
+X_Value(257)="Short circuit in motor output..."
+X_Value_Help(257)="Possible causes for overcurrent are short circuit at the output, excessive motor current, or a defective power output stage"
+X_Value(258)="Overcurrent in output stage"
+X_Value_Help(258)="Connect a smaller motor, Check the current supply, Check the current transformer, Increase the ramp time, Check the phase module, Check the DC 24 V supply voltage, Check the signal lines"
+X_Value(768)="Ground fault"
+X_Value_Help(768)="-"
+X_Value(769)="Ground fault"
+X_Value_Help(769)="Eliminate ground fault in motor lead, Eliminate ground fault in inverter, Eliminate ground fault in motor, Eliminate ground fault in line components"
+X_Value(1024)="Brake chopper"
+X_Value_Help(1024)="-"
+X_Value(1025)="Brake chopper overcurrent"
+X_Value_Help(1025)="Extend the deceleration ramps, Check supply cable to braking resistor, Check the technical data of the braking resistor"
+X_Value(1026)="Brake chopper defective"
+X_Value_Help(1026)="Replace the defective brake chopper"
+X_Value(1536)="Line fault"
+X_Value_Help(1536)="-"
+X_Value(1537)="Line phase failure"
+X_Value_Help(1537)="Check the power supply cable, Check the configuration of the supply system, Check supply (fuses, contactor)"
+X_Value(1792)="DC link"
+X_Value_Help(1792)="-"
+X_Value(1793)="DC link overvoltage"
+X_Value_Help(1793)="Extend the deceleration ramps, Check the supply cable to the braking resistor, Check the technical data of the braking resistor"
+X_Value(1794)="DC link discharge failed"
+X_Value_Help(1794)="Contact SEW-EURODRIVE Service"
+X_Value(2048)="Speed monitoring"
+X_Value_Help(2048)="-"
+X_Value(2049)="Speed monitoring - motor mode"
+X_Value_Help(2049)="Increase the delay time set for speed monitoring, or reduce the load, Check encoder connection and direction of rotation. If necessary, increase current limiting or reduce acceleration values, Check encoder connection and direction of rotation. If neces..."
+X_Value(2050)="Speed monitoring - generator ..."
+X_Value_Help(2050)="Increase the delay time set for speed monitoring, or reduce the regenerative load, Check encoder connection and direction of rotation. If necessary, increase current limiting or reduce deceleration values, Check encoder connection and direction of rotat..."
+X_Value(2051)="Maximum speed at motor shaft"
+X_Value_Help(2051)="Reduce the maximum rotational speed"
+X_Value(2304)="Control mode "
+X_Value_Help(2304)="-"
+X_Value(2305)="Magnetization of motor not po..."
+X_Value_Help(2305)="Reduce output stage utilization e.g. by reducing the PWM frequency or reducing the load, Increase user-defined current limit"
+X_Value(2306)="Requested operating mode not ..."
+X_Value_Help(2306)="Use a control mode that allows the required operating mode. You might have to connect an encoder, Choose an operating mode that is supported by the current control mode"
+X_Value(2307)="Absolute rotor position not a..."
+X_Value_Help(2307)="Use an absolute encoder, or identify the rotor position using FCB 18"
+X_Value(2308)="Correct current supply of mot..."
+X_Value_Help(2308)="Check the cabling, or disable the function current monitoring during premagnetization"
+X_Value(2309)="Maximum output frequency exce..."
+X_Value_Help(2309)="Reduce the maximum rotational speed"
+X_Value(2310)="Maximum model speed exceeded"
+X_Value_Help(2310)="If possible minimize the Speed/position controller sampling cycle, or reduce the speed"
+X_Value(2312)="Flux model error"
+X_Value_Help(2312)="Check the configuration data, Check the motor data, Check the machine: standstill or speed too low, Check the connection cable between inverter and motor, Contact SEW-EURODRIVE Service"
+X_Value(2313)="Parameter measurement not pos..."
+X_Value_Help(2313)="Select the correct motor type"
+X_Value(2314)="Rotor stall monitoring"
+X_Value_Help(2314)="Reduce the load torque (hoist) in the controlled system"
+X_Value(2315)="Standstill current function"
+X_Value_Help(2315)="Activate rotor position measuring, Check the motor data"
+X_Value(2560)="Data Flexibility"
+X_Value_Help(2560)="-"
+X_Value(2561)="Initialization"
+X_Value_Help(2561)="Init task provided return code != 0. Check the program"
+X_Value(2562)="Illegal operation code"
+X_Value_Help(2562)="Contact SEW-EURODRIVE Service"
+X_Value(2563)="Memory access"
+X_Value_Help(2563)="An array access, for example, results in writing beyond the permitted memory range. Check the program"
+X_Value(2564)="Stack"
+X_Value_Help(2564)="Check the program"
+X_Value(2565)="Division by 0"
+X_Value_Help(2565)="Check the program"
+X_Value(2566)="Runtime"
+X_Value_Help(2566)="Check the program. The program execution time exceeds the permitted time, Check the program. The execution time of the PDI or PDO task exceeds the permitted time"
+X_Value(2567)="Calculation result of multipl..."
+X_Value_Help(2567)="Check the program"
+X_Value(2568)="Illegal connection"
+X_Value_Help(2568)="Check the program. The index used either does not exist or is not permitted for access via process data, see parameter list"
+X_Value(2569)="CRC code"
+X_Value_Help(2569)="Load the program again. The program memory is corrupt. Invalid write access to the program memory"
+X_Value(2570)="Setpoint cycle time not suppo..."
+X_Value_Help(2570)="Set the setpoint cycle time to the default value 1 ms"
+X_Value(2571)="No application program loaded"
+X_Value_Help(2571)="Load the program or disable Data Flexibility"
+X_Value(2572)="Runtime warning"
+X_Value_Help(2572)="Check the program"
+X_Value(2659)="Unknown error"
+X_Value_Help(2659)="Contact SEW-EURODRIVE Service"
+X_Value(2816)="Temperature monitoring"
+X_Value_Help(2816)="-"
+X_Value(2817)="Heat sink overtemperature"
+X_Value_Help(2817)="Reduce the load, Reduce the rms value of the current, Reduce the PWM frequency, Ensure sufficient cooling, Reduce the ambient temperature"
+X_Value(2818)="Heat sink utilization - prewa..."
+X_Value_Help(2818)="Reduce the load, Reduce the rms value of the current, Reduce the PWM frequency, Ensure sufficient cooling, Reduce the ambient temperature"
+X_Value(2819)="Device utilization"
+X_Value_Help(2819)="Reduce the load, Reduce the PWM frequency, Ensure sufficient cooling, Check air convection, Check the fan and replace if necessary"
+X_Value(2821)="Electromechanical utilization"
+X_Value_Help(2821)="Reduce the load. If necessary, reduce the rms value of the current"
+X_Value(2822)="Electromechanical utilization..."
+X_Value_Help(2822)="Reduce the load, Reduce the PWM frequency, Reduce the rms value of the current, Reduce the ambient temperature"
+X_Value(2823)="Wire break at temperature sen..."
+X_Value_Help(2823)="Contact SEW-EURODRIVE Service"
+X_Value(2824)="Short circuit at temperature ..."
+X_Value_Help(2824)="Contact SEW-EURODRIVE Service"
+X_Value(2825)="Signal electronics overtemper..."
+X_Value_Help(2825)="Reduce the load, Reduce the ambient temperature"
+X_Value(2826)="Wire break at temperature sen..."
+X_Value_Help(2826)="Contact SEW-EURODRIVE Service"
+X_Value(2827)="Short circuit at temperature ..."
+X_Value_Help(2827)="Contact SEW-EURODRIVE Service"
+X_Value(3072)="Brake"
+X_Value_Help(3072)="-"
+X_Value(3073)="Brake output"
+X_Value_Help(3073)="Check the connection of the brake, Check the sequential profile of brake control, Make sure that the connected brake is permitted"
+X_Value(3074)="DC 24 V brake voltage"
+X_Value_Help(3074)="Check the DC 24 V supply voltage, Check parameter setting"
+X_Value(3075)="Temperature"
+X_Value_Help(3075)="Check the ambient conditions and the application, Check the application for how often generator mode occurs"
+X_Value(3076)="Brake control module missing"
+X_Value_Help(3076)="Select another brake type or brake connection"
+X_Value(3077)="Short circuit"
+X_Value_Help(3077)="Check the brake connection"
+X_Value(3078)="Wear limit reached"
+X_Value_Help(3078)="Adjust the brake or replace it"
+X_Value(3079)="Overcurrent"
+X_Value_Help(3079)="Replace the brake, Check the parameter setting of the brake, Use electronics of a larger size, Use a brake with a larger coil resistance"
+X_Value(3081)="Plausibility error"
+X_Value_Help(3081)="Connect a brake, Check and correct the brake connection, Check startup"
+X_Value(3082)="Brake wear - prewarning"
+X_Value_Help(3082)="Adjust the brake"
+X_Value(3092)="Digital motor integration fau..."
+X_Value_Help(3092)="For the exact cause of the fault and for information on how to correct the problem, refer to the fault signaled by the subcomponent"
+X_Value(3093)="Digital motor integration fault"
+X_Value_Help(3093)="For the exact cause of the fault and for information on how to correct the problem, refer to the fault signaled by the subcomponent"
+X_Value(3094)="Digital motor integration war..."
+X_Value_Help(3094)="For the exact cause of the fault and for information on how to correct the cause of the problem, see the fault signaled by the subcomponent"
+X_Value(3095)="Digital motor integration tim..."
+X_Value_Help(3095)="Check the connection"
+X_Value(3328)="Encoder 1"
+X_Value_Help(3328)="-"
+X_Value(3329)="Position comparison check"
+X_Value_Help(3329)="Check the wiring of track signals, Check interference sources (e.g. from EMC), Replace the encoder, Replace the encoder cardNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3330)="Unknown encoder type"
+X_Value_Help(3330)="Check the encoder type, Contact SEW-EURODRIVE ServiceNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3331)="Invalid data"
+X_Value_Help(3331)="Check the startup parameters, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3332)="Track measurement error"
+X_Value_Help(3332)="Switch the device off and on again, Check the wiring, Check interference sources (e.g. from EMC), Check the encoder. Replace if necessaryNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder i..."
+X_Value(3333)="Internal warning"
+X_Value_Help(3333)="Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Clean the sensor"
+X_Value(3334)="Signal level too low"
+X_Value_Help(3334)="Check the wiring, Check interference sources (e.g. from EMC), Check the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3335)="Signal level too high"
+X_Value_Help(3335)="Check the gear ratio of the resolver in useNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3336)="Signal level monitoring"
+X_Value_Help(3336)="Check the mounting position of the resolverNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3337)="Quadrant check"
+X_Value_Help(3337)="Switch the device off and on again, Check the wiring, Check interference sources (e.g. from EMC), Check the encoder. Replace if necessaryNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder i..."
+X_Value(3338)="Position tolerance range exce..."
+X_Value_Help(3338)="Check the startup parameters, Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external positio..."
+X_Value(3339)="Encoder data timeout"
+X_Value_Help(3339)="Check interference sources (e.g. from EMC), Check the startup parametersNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3340)="Emergency"
+X_Value_Help(3340)="Check interference sources (e.g. from EMC), Check the startup parametersNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3341)="Initialization error"
+X_Value_Help(3341)="When using encoders of SEW-EURODRIVE: , Check the wiringWhen using encoders of other manufacturers:, Check the wiring, Check the parameter setting in MOVISUITE(R), Check whether the settings via DIP switches, display, USB interface, etc. on the encoder ..."
+X_Value(3342)="Communication error"
+X_Value_Help(3342)="Check the voltage supply, Check interference sources (e.g. from EMC), Check the wiringNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3343)="System error"
+X_Value_Help(3343)="Make sure that multi-turn encoder is within the configured track area, Check the limits, Check for correct setting of encoder numerator/denominator factors, Check interference sources (e.g. from EMC), Check the startup parameters, Switch the device off ..."
+X_Value(3344)="Permanent high level in data ..."
+X_Value_Help(3344)="Check the wiring, Check the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder in the event of a faulty external position encoder"
+X_Value(3345)="Permanent high level in data ..."
+X_Value_Help(3345)="Check the wiring, Check the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder in the event of a faulty external position encoder"
+X_Value(3346)="Permanent low level in data l..."
+X_Value_Help(3346)="Check the wiring, Check the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder in the event of a faulty external position encoder"
+X_Value(3347)="Permanent low level in data line"
+X_Value_Help(3347)="Check the wiring, Check the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder in the event of a faulty external position encoder"
+X_Value(3348)="SSI encoder - critical fault"
+X_Value_Help(3348)="Check the startup parameters, Check the settings of the SSI encoder, Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive using th..."
+X_Value(3349)="SSI encoder - fault"
+X_Value_Help(3349)="Check the startup parameters, Check the settings of the SSI encoder, Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive using th..."
+X_Value(3350)="Internal fault - critical"
+X_Value_Help(3350)="Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3351)="Internal fault"
+X_Value_Help(3351)="Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3352)="Travel range exceeded"
+X_Value_Help(3352)="Check the travel rangeNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3353)="Error during encoder startup"
+X_Value_Help(3353)="Switch the device off and on againNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3354)="Digital motor integration fau..."
+X_Value_Help(3354)="Check interference sources, Replace the encoder"
+X_Value(3355)="Digital motor integration fault"
+X_Value_Help(3355)="Check interference sources, Replace the encoder"
+X_Value(3356)="Digital motor integration war..."
+X_Value_Help(3356)="Check interference sources"
+X_Value(3357)="Absolute position invalid"
+X_Value_Help(3357)="Reference the drive again, If the error occurs repeatedly, contact SEW-EURODRIVE ServiceNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3584)="Encoder 2"
+X_Value_Help(3584)="-"
+X_Value(3585)="Position comparison check"
+X_Value_Help(3585)="Check the wiring of track signals, Check interference sources (e.g. from EMC), Replace the encoder, Replace the encoder cardNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3586)="Unknown encoder type"
+X_Value_Help(3586)="Check the encoder type, Contact SEW-EURODRIVE ServiceNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3587)="Invalid data"
+X_Value_Help(3587)="Check the startup parameters, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive even in the event of a faulty external position encoder"
+X_Value(3588)="Track measurement error"
+X_Value_Help(3588)="Switch the device off and on again, Check the wiring, Check interference sources (e.g. from EMC), Check the encoder. Replace if necessaryNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder i..."
+X_Value(3589)="Internal warning"
+X_Value_Help(3589)="Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Clean the sensor"
+X_Value(3590)="Signal level too low"
+X_Value_Help(3590)="Check the wiring, Check interference sources (e.g. from EMC), Check the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3591)="Signal level too high"
+X_Value_Help(3591)="Check the gear ratio of the resolver in useNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3592)="Signal level monitoring"
+X_Value_Help(3592)="Check the mounting position of the resolverNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3593)="Quadrant check"
+X_Value_Help(3593)="Switch the device off and on again, Check the wiring, Check interference sources (e.g. from EMC), Check the encoder. Replace if necessaryNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder i..."
+X_Value(3594)="Position tolerance range exce..."
+X_Value_Help(3594)="Check the startup parameters, Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external positio..."
+X_Value(3595)="Encoder data timeout"
+X_Value_Help(3595)="Check interference sources (e.g. from EMC), Check the startup parametersNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3596)="Emergency"
+X_Value_Help(3596)="Check interference sources (e.g. from EMC), Check the startup parametersNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3597)="Error during initialization"
+X_Value_Help(3597)="When using encoders of SEW-EURODRIVE: , Check the wiringWhen using encoders of other manufacturers:, Check the wiring, Check the parameter setting in MOVISUITE(R), Check whether the settings via DIP switches, display, USB interface, etc. on the encoder ..."
+X_Value(3598)="Communication error"
+X_Value_Help(3598)="Check the voltage supply, Check interference sources (e.g. from EMC), Check the wiringNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3599)="System error"
+X_Value_Help(3599)="Make sure that the multi-turn encoder is within the configured track area, Check the limits, Check for correct settings of encoder numerator/denominator factors, Check interference sources (e.g. from EMC), Check the startup parameters, Switch the device..."
+X_Value(3600)="Permanent high level in data ..."
+X_Value_Help(3600)="Check the wiring, Check the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder in the event of a faulty external position encoder"
+X_Value(3601)="Permanent high level in data ..."
+X_Value_Help(3601)="Check the wiring, Check the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder in the event of a faulty external position encoder"
+X_Value(3602)="Permanent low level in data l..."
+X_Value_Help(3602)="Check the wiring, Check the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder in the event of a faulty external position encoder"
+X_Value(3603)="Permanent low level in data line"
+X_Value_Help(3603)="Check the wiring, Check the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder in the event of a faulty external position encoder"
+X_Value(3604)="SSI encoder - critical fault"
+X_Value_Help(3604)="Check the startup parameters, Check the settings of the SSI encoder, Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive using th..."
+X_Value(3605)="SSI encoder - fault"
+X_Value_Help(3605)="Check the startup parameters, Check the settings of the SSI encoder, Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive using th..."
+X_Value(3606)="Internal fault - critical"
+X_Value_Help(3606)="Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3607)="Internal fault"
+X_Value_Help(3607)="Check the wiring, Check interference sources (light beam interrupted, reflector, data cables, etc, Replace the encoderNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3608)="Travel range exceeded"
+X_Value_Help(3608)="Check the travel rangeNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3609)="Error during encoder startup"
+X_Value_Help(3609)="Switch the device off and on againNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(3610)="Digital motor integration fau..."
+X_Value_Help(3610)="Check interference sources, Replace the encoder"
+X_Value(3611)="Digital motor integration fault"
+X_Value_Help(3611)="Check interference sources, Replace the encoder"
+X_Value(3612)="Digital motor integration war..."
+X_Value_Help(3612)="Check interference sources"
+X_Value(3613)="Absolute position invalid"
+X_Value_Help(3613)="Reference the drive again, If the error occurs repeatedly, contact SEW-EURODRIVE ServiceNOTEIn emergency mode manual mode, you can move the drive using the motor encoder if the external position encoder is faulty"
+X_Value(4096)="Startup"
+X_Value_Help(4096)="-"
+X_Value(4097)="Motor not started up yet"
+X_Value_Help(4097)="Perform complete motor startup"
+X_Value(4098)="Cannot calculate controller p..."
+X_Value_Help(4098)="Use an encoder with a shorter dead time, or contact SEW-EURODRIVE Service"
+X_Value(4099)="Thermal motor model not possible"
+X_Value_Help(4099)="Check the parameters of the thermal motor model, and perform startup"
+X_Value(4101)="Current limit smaller than ma..."
+X_Value_Help(4101)="Increase the current limit. Required magnetizing current: see diagnostics parameters of the control mode"
+X_Value(4102)="Control mode not possible"
+X_Value_Help(4102)="Choose a control mode that matches the selected motor"
+X_Value(4103)="PWM frequency not possible"
+X_Value_Help(4103)="Choose another PWM frequency. Possible PWM frequencies: see device configuration data, Use an inverter with a suitable PWM frequency range"
+X_Value(4104)="Temperature sensor motor 1"
+X_Value_Help(4104)="Perform startup again"
+X_Value(4105)="Temperature sensor motor 2"
+X_Value_Help(4105)="Perform startup again"
+X_Value(4106)="Actual position source not as..."
+X_Value_Help(4106)="Assign the actual position source in the encoder assignment of the active drive train (index 8565.3 or 8566.3), If no encoder is installed, activate only FCBs with torque control or speed control operating mode"
+X_Value(4107)="Motor data calculation error"
+X_Value_Help(4107)="Check the motor data for plausibility, or contact SEW-EURODRIVE Service"
+X_Value(4108)="Motor data write sequence"
+X_Value_Help(4108)="Reset the fault. Set parameters 8360/1 or 8361/1 to 0 before writing additional parameters"
+X_Value(4109)="Several motor protection mode..."
+X_Value_Help(4109)="If the startup parameters were changed manually, disable motor monitoringIn all other cases, contact SEW-EURODRIVE Service"
+X_Value(4116)="Nominal rotational speed too ..."
+X_Value_Help(4116)="Enter plausible motor data (nominal rotational speed and nominal frequency)"
+X_Value(4117)="Nominal slip negative"
+X_Value_Help(4117)="Enter plausible motor data (nominal frequency, nominal rotational speed, number of pole pairs)"
+X_Value(4118)="Specify the number of pole pairs"
+X_Value_Help(4118)="Enter the number of pole pairs"
+X_Value(4119)="Plausibility check failed"
+X_Value_Help(4119)="Check entered nameplate data for plausibility"
+X_Value(4120)="Speed controller sampling cyc..."
+X_Value_Help(4120)="Increase the PWM frequency, or increase the sampling cycle of the speed controller to 2 ms. For ELSM(R) control mode, set the sampling cycle to 1 ms or 2 ms"
+X_Value(4121)="User-defined current limit to..."
+X_Value_Help(4121)="Increase the user-defined current limit, or disable the standstill current function"
+X_Value(4122)="Nominal values incomplete or ..."
+X_Value_Help(4122)="Enter or check nominal voltage, nominal current, nominal rotational speed, and nominal torque"
+X_Value(4123)="Maximum current or maximum to..."
+X_Value_Help(4123)="Check the maximum current and maximum torque"
+X_Value(4126)="Faulty EtherCAT(R) EEPROM con..."
+X_Value_Help(4126)="Contact SEW-EURODRIVE Service"
+X_Value(4136)="Data of selected motor not valid"
+X_Value_Help(4136)="Replace the memory module"
+X_Value(4137)="Data of selected motor do not..."
+X_Value_Help(4137)="Check the selection and, if necessary, start up another motor or replace the memory module"
+X_Value(4146)="Brake parameters not initialized"
+X_Value_Help(4146)="Check startup"
+X_Value(4156)="Parameter setting for 3-wire ..."
+X_Value_Help(4156)="Set stop terminal parameters"
+X_Value(4352)="Internal processor error"
+X_Value_Help(4352)="-"
+X_Value(4359)="Exception error"
+X_Value_Help(4359)="Contact SEW-EURODRIVE Service"
+X_Value(4608)="Software error"
+X_Value_Help(4608)="-"
+X_Value(4609)="Motor management"
+X_Value_Help(4609)="Switch the device off and on again, If the fault is still present, contact SEW-EURODRIVE Service"
+X_Value(4611)="Task system warning"
+X_Value_Help(4611)="Acknowledge the warning, If the warning occurs regularly, contact SEW-EURODRIVE Service"
+X_Value(4612)="Task system"
+X_Value_Help(4612)="Switch the device off and on again, If the fault is still present, contact SEW-EURODRIVE Service"
+X_Value(4615)="Fatal error"
+X_Value_Help(4615)="Switch the device off and on again, If the fault occurs repeatedly, replace the device and send it together with the fault number to SEW-EURODRIVE. For further support, contact SEW-EURODRIVE Service"
+X_Value(4616)="Invalid fault code"
+X_Value_Help(4616)="Switch the device off and on again, If the fault is still present, contact SEW-EURODRIVE Service"
+X_Value(4617)="Internal software error"
+X_Value_Help(4617)="Switch the device off and on again, If the fault occurs repeatedly, replace the device and send it together with the fault number to SEW-EURODRIVE. For further support, contact SEW-EURODRIVE Service"
+X_Value(4618)="Watchdog"
+X_Value_Help(4618)="Switch the device off and on again, If the fault is still present, contact SEW-EURODRIVE Service"
+X_Value(4620)="Configuration data"
+X_Value_Help(4620)="Perform a firmware update or load valid configuration data"
+X_Value(4621)="Calibration data"
+X_Value_Help(4621)="Load valid calibration data"
+X_Value(4864)="Process data"
+X_Value_Help(4864)="-"
+X_Value(4865)="Torque setpoint violation"
+X_Value_Help(4865)="Adjust torque setpoints"
+X_Value(4866)="Position setpoint violation"
+X_Value_Help(4866)="Check the position setpoint, Check position in user unit"
+X_Value(4867)="Speed setpoint violation"
+X_Value_Help(4867)="Adjust rotational speed setpoints"
+X_Value(4868)="Acceleration setpoint violation"
+X_Value_Help(4868)="Adjust acceleration setpoints"
+X_Value(4869)="Drive function does not exist"
+X_Value_Help(4869)="Specify an existing FCB number for FCB activation via process data"
+X_Value(4870)="Mass moment of inertia setpoi..."
+X_Value_Help(4870)="Adjust the setpoints for the mass moment of inertia"
+X_Value(4871)="Referencing missing"
+X_Value_Help(4871)="Reference the encoder first, then activate the function"
+X_Value(4872)="Drive train changeover not al..."
+X_Value_Help(4872)="Inhibit the output stage before changing to another drive train"
+X_Value(4873)="Jerk setpoint violation"
+X_Value_Help(4873)="Adjust jerk setpoints"
+X_Value(5120)="Device monitoring"
+X_Value_Help(5120)="-"
+X_Value(5121)="Supply voltage fault"
+X_Value_Help(5121)="Check the external DC 24 V standby supply voltage for correct voltage level and connection, and adjust if necessary, Acknowledge the fault, If the fault occurs repeatedly, replace the device. For further support, contact SEW-EURODRIVE Service"
+X_Value(5122)="Supply voltage overload"
+X_Value_Help(5122)="Identify the consumer causing the internal overload:1. Remove all external consumers:, At the digital output terminals of the basic unit, At any installed option, At all encoder connections, At other consumers at the DC 24 V output voltage terminals2. A..."
+X_Value(5127)="Internal hardware fault"
+X_Value_Help(5127)="Acknowledge the fault, If the fault occurs repeatedly, replace the device. For further support, contact SEW-EURODRIVE Service"
+X_Value(5128)="Fan warning"
+X_Value_Help(5128)="Check fan for proper functioning"
+X_Value(5129)="Fan fault"
+X_Value_Help(5129)="Contact SEW-EURODRIVE Service"
+X_Value(5130)="Fan supply voltage fault"
+X_Value_Help(5130)="Check the connection or establish a connection"
+X_Value(5131)="STO - switching delay"
+X_Value_Help(5131)="Check the STO wiring, Before acknowledging the fault, make sure that both STO signals are switched to low level"
+X_Value(5141)="External 24 V backup voltage ..."
+X_Value_Help(5141)="Connect backup voltage and energize"
+X_Value(5376)="Digital motor integration 1"
+X_Value_Help(5376)="-"
+X_Value(5377)="Communication error"
+X_Value_Help(5377)="Check the cabling"
+X_Value(5378)="Slave required"
+X_Value_Help(5378)="Connect a drive with digital motor integration matching startup, or perform a new startup"
+X_Value(5379)="Incompatible drive motor"
+X_Value_Help(5379)="Connect a drive that matches startup, or perform a new startup"
+X_Value(5380)="Invalid label"
+X_Value_Help(5380)="Replace the drive"
+X_Value(5381)="Incompatible slave"
+X_Value_Help(5381)="Update inverter or slave"
+X_Value(5382)="Overload/short circuit on the..."
+X_Value_Help(5382)="Check the cabling of the component of digital motor integration, Check the voltage supply of the component"
+X_Value(5383)="Excessive continuous supply c..."
+X_Value_Help(5383)="Use a slave with lower supply current"
+X_Value(5384)="Parameter error"
+X_Value_Help(5384)="Repeat the process in configuration state"
+X_Value(5396)="Slave fault - critical"
+X_Value_Help(5396)="For the exact cause of the fault and for information on how to correct the problem, refer to the fault signaled by the subcomponent"
+X_Value(5397)="Slave fault"
+X_Value_Help(5397)="For the exact cause of the fault and for information on how to correct the problem, refer to the fault signaled by the subcomponent"
+X_Value(5398)="Slave warning"
+X_Value_Help(5398)="For the exact cause of the fault and for information on how to correct the problem, refer to the fault signaled by the subcomponent"
+X_Value(5632)="Digital motor integration 2"
+X_Value_Help(5632)="-"
+X_Value(5633)="Communication error"
+X_Value_Help(5633)="Check the cabling"
+X_Value(5634)="Slave required"
+X_Value_Help(5634)="Connect a drive with digital motor integration matching startup, or perform a new startup"
+X_Value(5635)="Incompatible drive motor"
+X_Value_Help(5635)="Connect a drive that matches startup, or perform a new startup"
+X_Value(5636)="Invalid label"
+X_Value_Help(5636)="Replace the drive"
+X_Value(5637)="Incompatible slave"
+X_Value_Help(5637)="Update inverter or slave"
+X_Value(5638)="Overload/short circuit on the..."
+X_Value_Help(5638)="Check the cabling of the digital motor integration component, Check the voltage supply of the component"
+X_Value(5639)="Excessive continuous supply c..."
+X_Value_Help(5639)="Use a slave with lower supply current"
+X_Value(5640)="Parameter error"
+X_Value_Help(5640)="Repeat the process in configuration state"
+X_Value(5652)="Slave fault - critical"
+X_Value_Help(5652)="For the exact cause of the fault and for information on how to correct the problem, refer to the fault signaled by the subcomponent"
+X_Value(5653)="Slave fault"
+X_Value_Help(5653)="For the exact cause of the fault and for information on how to correct the problem, refer to the fault signaled by the subcomponent"
+X_Value(5654)="Slave warning"
+X_Value_Help(5654)="For the exact cause of the fault and for information on how to correct the problem, refer to the fault signaled by the subcomponent"
+X_Value(5888)="Power section"
+X_Value_Help(5888)="-"
+X_Value(5889)="Warning"
+X_Value_Help(5889)="See also power section subcomponent fault status"
+X_Value(5890)="Error"
+X_Value_Help(5890)="See also power section subcomponent fault status"
+X_Value(5891)="Critical fault"
+X_Value_Help(5891)="See also power section subcomponent fault status"
+X_Value(5892)="Hardware fault"
+X_Value_Help(5892)="Check the current supply, Increase the ramp time, Check for the correct motor size (motor current is too large), Contact SEW-EURODRIVE Service, Check the current supply, Check the DC 24 V supply voltage, Defect in the power output stage. Contact SEW-EUR..."
+X_Value(5893)="Invalid process data configur..."
+X_Value_Help(5893)="Contact SEW-EURODRIVE Service"
+X_Value(5894)="Process data timeout"
+X_Value_Help(5894)="If the fault occurs repeatedly, contact SEW-EURODRIVE Service"
+X_Value(5895)="Parameter communication timeout"
+X_Value_Help(5895)="If the fault occurs repeatedly, contact SEW-EURODRIVE Service"
+X_Value(5896)="Parameter communication error"
+X_Value_Help(5896)="If the fault occurs repeatedly, contact SEW-EURODRIVE Service"
+X_Value(5897)="Firmware of power section cor..."
+X_Value_Help(5897)="Update the firmware again"
+X_Value(6144)="Cam switch"
+X_Value_Help(6144)="-"
+X_Value(6145)="Cam window limits interchanged"
+X_Value_Help(6145)="Check cam windows limits and adjust"
+X_Value(6146)="Cam window limit not within m..."
+X_Value_Help(6146)="Check cam windows limits and adjust"
+X_Value(6147)="Cam windows of a track overlap"
+X_Value_Help(6147)="Adjust the cam window limits in such a way that they are flush"
+X_Value(6148)="Modulo limits swapped"
+X_Value_Help(6148)="Check the limits of the modulo range and adjust accordingly"
+X_Value(6400)="Parameter memory monitoring"
+X_Value_Help(6400)="-"
+X_Value(6401)="Timeout warning"
+X_Value_Help(6401)="The error will be reset automatically after completed memory access"
+X_Value(6402)="NV memory - runtime error"
+X_Value_Help(6402)="Reset the device, If the fault occurs repeatedly, replace the device. Contact SEW-EURODRIVE Service"
+X_Value(6406)="Incompatible device configura..."
+X_Value_Help(6406)="Check whether the configuration is correct. If necessary, perform startup again, Acknowledge the fault by manual reset with parameter acceptance. Is set under [Diagnostics] > [Status] > [Fault status] parameter Manual fault reset"
+X_Value(6407)="NV memory initialization - error"
+X_Value_Help(6407)="Reset the device, If the fault occurs repeatedly, replace the device. Contact SEW-EURODRIVE Service"
+X_Value(6409)="NV memory hardware - error"
+X_Value_Help(6409)="Reset the device, If the fault occurs repeatedly, replace the device. Contact SEW-EURODRIVE Service"
+X_Value(6410)="Power section configuration d..."
+X_Value_Help(6410)="Contact SEW-EURODRIVE Service"
+X_Value(6412)="Power section configuration d..."
+X_Value_Help(6412)="Contact SEW-EURODRIVE Service"
+X_Value(6413)="Control electronics configura..."
+X_Value_Help(6413)="Contact SEW-EURODRIVE Service"
+X_Value(6414)="Calibration data of power sec..."
+X_Value_Help(6414)="Contact SEW-EURODRIVE Service"
+X_Value(6415)="Calibration data of control e..."
+X_Value_Help(6415)="Contact SEW-EURODRIVE Service"
+X_Value(6416)="Calibration data of power sec..."
+X_Value_Help(6416)="Contact SEW-EURODRIVE Service"
+X_Value(6417)="Calibration data of control e..."
+X_Value_Help(6417)="Contact SEW-EURODRIVE Service"
+X_Value(6418)="QA data power section - CRC e..."
+X_Value_Help(6418)="Contact SEW-EURODRIVE Service"
+X_Value(6419)="QA data control electronics -..."
+X_Value_Help(6419)="Contact SEW-EURODRIVE Service"
+X_Value(6420)="Initialization error - basic ..."
+X_Value_Help(6420)="Contact SEW-EURODRIVE Service"
+X_Value(6421)="Runtime error - basic unit me..."
+X_Value_Help(6421)="Contact SEW-EURODRIVE Service"
+X_Value(6430)="Initialization error - replac..."
+X_Value_Help(6430)="Restore delivery stateIMPORTANT:All the data on the replaceable memory module will be reset to default, Contact SEW-EURODRIVE Service"
+X_Value(6431)="Runtime error - replaceable m..."
+X_Value_Help(6431)="Contact SEW-EURODRIVE Service"
+X_Value(6432)="Replaceable memory module not..."
+X_Value_Help(6432)="Replace the memory module"
+X_Value(6450)="Runtime error - replaceable s..."
+X_Value_Help(6450)="Contact SEW-EURODRIVE Service"
+X_Value(6451)="Initialization error - replac..."
+X_Value_Help(6451)="Contact SEW-EURODRIVE Service"
+X_Value(6461)="Error - restore point"
+X_Value_Help(6461)="Delete restore point"
+X_Value(6470)="Incompatible card configuration"
+X_Value_Help(6470)="Restore the original configuration of the cards, Acknowledge the fault by manual reset with parameter set acceptance. Is set under [Diagnostics] > [Status] > [Fault status] parameter Manual fault reset"
+X_Value(6656)="External fault"
+X_Value_Help(6656)="-"
+X_Value(6657)="Terminal"
+X_Value_Help(6657)="Programmable via 8622.5 (default: application stop (with output stage inhibit))"
+X_Value(6658)="Emergency shutdown"
+X_Value_Help(6658)="Check other module bus stations for errors"
+X_Value(6659)="Power section emergency shutdown"
+X_Value_Help(6659)="Contact SEW-EURODRIVE Service"
+X_Value(6660)="External braking resistor fault"
+X_Value_Help(6660)="Check the braking resistor mounting position, Clean the resistor, Check the project planning of the braking resistor, Install a larger braking resistor, Check the trip switch setting, Optimize travel cycle so that less regenerative energy is generated"
+X_Value(7168)="FCB drive functions"
+X_Value_Help(7168)="-"
+X_Value(7169)="FCB 11/12 - Timeout while sea..."
+X_Value_Help(7169)="Check the encoder wiring"
+X_Value(7170)="FCB 11/12 - Hardware limit sw..."
+X_Value_Help(7170)="Make sure that the reference cam is not installed behind the hardware limit switch"
+X_Value(7171)="FCB 11/12 - Hardware limit sw..."
+X_Value_Help(7171)="Make sure that reference cam and hardware limit switch are installed so they overlap"
+X_Value(7172)="FCB 11/12 - Reference offset ..."
+X_Value_Help(7172)="Make sure that the reference offset is smaller is set to a larger value than the Modulo maximum limit value, When using a single-turn absolute encoder, make sure that the reference offset is not set to a value larger than one encoder revolution"
+X_Value(7173)="FCB 11/12 - Referencing not p..."
+X_Value_Help(7173)="Assign Actual position source, or do not perform referencing"
+X_Value(7174)="FCB 11/12 - Limit switch/refe..."
+X_Value_Help(7174)="Check whether the parameters set for reference travel are correct"
+X_Value(7175)="FCB 21 - Total torque greater..."
+X_Value_Help(7175)="Reduce the torque input"
+X_Value(7176)="FCB 21 - Total torque not rea..."
+X_Value_Help(7176)="Reduce the torque input, Check the limit values"
+X_Value(7177)="FCB 18 - Rotor position ident..."
+X_Value_Help(7177)="Start rotor position identification again, Check whether the encoder is connected correctly, Check whether the encoder is defective, Select inverter as storage location, Set the operating mode to Manual or the storage location to Inverter"
+X_Value(7178)="FCB 25 - Unbalanced motor phases"
+X_Value_Help(7178)="Check whether the motor is connected correctly, Check all contact points on the motor and inverter, Check the motor and motor cable for damage"
+X_Value(7179)="FCB 25 - At least one phase w..."
+X_Value_Help(7179)="Check whether the motor is connected correctly, Check all contact points on the motor and inverter, Check the motor and motor cable for damage"
+X_Value(7180)="FCB 25 - Timeout during stato..."
+X_Value_Help(7180)="Stop the motor, Start motor parameter measurement when the motor is at standstill"
+X_Value(7181)="FCB 25 - Characteristic curve..."
+X_Value_Help(7181)="Contact SEW-EURODRIVE Service"
+X_Value(7182)="Modulo min. and max. swapped"
+X_Value_Help(7182)="Swap the values for modulo minimum and modulo maximum"
+X_Value(7183)="FCB 25 - Timeout"
+X_Value_Help(7183)="Contact SEW-EURODRIVE Service"
+X_Value(7184)="FCB 04 - Local mode stopped b..."
+X_Value_Help(7184)="Acknowledge the fault. Doing so prevents restart after revoking STO"
+X_Value(7185)="FCB only possible for drive t..."
+X_Value_Help(7185)="Select drive train 1 as the active drive train"
+X_Value(7424)="HW limit switch"
+X_Value_Help(7424)="-"
+X_Value(7425)="Positive limit switch hit"
+X_Value_Help(7425)="Check the wiring of the hardware limit switch, Check the target position, Move clear of hardware limit switch at negative speed"
+X_Value(7426)="Negative limit switch hit"
+X_Value_Help(7426)="Check the hardware limit switch wiring, Check the target position, Move clear of hardware limit switch at positive speed"
+X_Value(7427)="Limit switch missing"
+X_Value_Help(7427)="Check the wiring of hardware limit switches, Check the parameter setting of digital inputs, Check the parameter setting of process output data"
+X_Value(7428)="Limit switches reversed"
+X_Value_Help(7428)="Check whether hardware limit switch connections are swapped"
+X_Value(7680)="SW limit switch"
+X_Value_Help(7680)="-"
+X_Value(7681)="Positive limit switch hit"
+X_Value_Help(7681)="Check the software limit switch position, Check the target position, Move clear of software limit switch at negative speed"
+X_Value(7682)="Negative limit switch hit"
+X_Value_Help(7682)="Check the software limit switch position, Check the target position, Move clear of software limit switch at positive speed"
+X_Value(7683)="Limit switches reversed"
+X_Value_Help(7683)="Check software limit switch positions"
+X_Value(7936)="Thermal motor protection"
+X_Value_Help(7936)="-"
+X_Value(7937)="Temperature sensor wire break..."
+X_Value_Help(7937)="Check the temperature sensor wiring"
+X_Value(7938)="Temperature sensor short circ..."
+X_Value_Help(7938)="Check the temperature sensor wiring"
+X_Value(7939)="Temperature sensor overtemper..."
+X_Value_Help(7939)="Let the motor cool down, Check the motor for overload, Check whether the correct temperature sensor KY (KTY) has been parameterized instead of PK (Pt1000)"
+X_Value(7940)="Temperature model overtempera..."
+X_Value_Help(7940)="Let the motor cool down, Check the motor for overload, Check whether the correct temperature sensor KY (KTY) has been parameterized instead of PK (Pt1000)"
+X_Value(7941)="Temperature sensor prewarning..."
+X_Value_Help(7941)="Check for motor overload"
+X_Value(7942)="Temperature model prewarning ..."
+X_Value_Help(7942)="Check for motor overload"
+X_Value(7943)="UL temperature monitoring"
+X_Value_Help(7943)="Check for motor overload"
+X_Value(7944)="Communication timeout tempera..."
+X_Value_Help(7944)="Check the cabling"
+X_Value(7945)="Temperature too low - tempera..."
+X_Value_Help(7945)="Check whether a KTY temperature sensor is installed in the motor but the parameters have been set for a Pt1000 temperature sensor, Heat the motor"
+X_Value(7947)="Temperature sensor wire break..."
+X_Value_Help(7947)="Check the temperature sensor wiring"
+X_Value(7948)="Temperature sensor short circ..."
+X_Value_Help(7948)="Check the temperature sensor wiring"
+X_Value(7949)="Temperature sensor overtemper..."
+X_Value_Help(7949)="Let the motor cool down, Check the motor for overload, Check whether the correct temperature sensor KY (KTY) has been parameterized instead of PK (Pt1000)"
+X_Value(7950)="Temperature model overtempera..."
+X_Value_Help(7950)="Let the motor cool down, Check the motor for overload, Check whether the correct temperature sensor KY (KTY) has been parameterized instead of PK (Pt1000)"
+X_Value(7951)="Temperature sensor prewarning..."
+X_Value_Help(7951)="Check for motor overload"
+X_Value(7952)="Temperature model prewarning ..."
+X_Value_Help(7952)="Check for motor overload"
+X_Value(7954)="Communication timeout tempera..."
+X_Value_Help(7954)="Check the cabling"
+X_Value(7955)="Temperature too low - tempera..."
+X_Value_Help(7955)="Check whether a KTY temperature sensor is installed in the motor but the parameters have been set for a Pt1000 temperature sensor, Heat the motor"
+X_Value(8192)="Communication"
+X_Value_Help(8192)="-"
+X_Value(8194)="EtherCAT(R)/SBusPLUS process ..."
+X_Value_Help(8194)="Check the wiring of system bus and module bus, Check for correct setting of the EtherCAT(R)/SBusPLUS configuration in the MOVI-C(R) CONTROLLER, Check the EtherCAT(R)/SBusPLUS timeout setting in the device"
+X_Value(8195)="Faulty sychronization signal"
+X_Value_Help(8195)="Check for correct setting of the EtherCAT(R)/SBusPLUS configuration in the MOVI-C(R) CONTROLLER"
+X_Value(8196)="No synchronization signal"
+X_Value_Help(8196)="Check for correct setting of the EtherCAT(R)/SBusPLUS configuration in the MOVI-C(R) CONTROLLER"
+X_Value(8197)="Synchronization timeout"
+X_Value_Help(8197)="Check for correct setting of the EtherCAT(R)/SBusPLUS configuration in the MOVI-C(R) CONTROLLER"
+X_Value(8198)="Copy parameter set"
+X_Value_Help(8198)="Check the wiring of system bus and module bus, Start the download again"
+X_Value(8199)="Application heartbeat timeout"
+X_Value_Help(8199)="Check the IEC program status, Start the IEC program again"
+X_Value(8200)="Timeout User-Timeout"
+X_Value_Help(8200)="Write the parameter for triggering the user timeout function cyclically before the timeout time elapses"
+X_Value(8203)="Local mode timeout"
+X_Value_Help(8203)="Increase the timeout setting in local mode, Reset the fault, Start local mode again"
+X_Value(8204)="Manual mode timeout"
+X_Value_Help(8204)="Check whether too many programs are active on the operator PC, Increase the timeout setting for manual mode, Reset the fault, Start manual mode again"
+X_Value(8448)="System initialization"
+X_Value_Help(8448)="-"
+X_Value(8449)="Determine current measurement..."
+X_Value_Help(8449)="Contact SEW-EURODRIVE Service"
+X_Value(8450)="Firmware CRC check"
+X_Value_Help(8450)="Contact SEW-EURODRIVE Service"
+X_Value(8454)="FPGA configuration"
+X_Value_Help(8454)="Contact SEW-EURODRIVE Service"
+X_Value(8455)="Function block compatibility ..."
+X_Value_Help(8455)="Contact SEW-EURODRIVE Service"
+X_Value(8456)="SW function block configuration"
+X_Value_Help(8456)="Contact SEW-EURODRIVE Service"
+X_Value(8457)="Hardware compatibility error ..."
+X_Value_Help(8457)="Contact SEW-EURODRIVE Service"
+X_Value(8458)="Boot timeout"
+X_Value_Help(8458)="Contact SEW-EURODRIVE Service"
+X_Value(8459)="Hardware compatibility error"
+X_Value_Help(8459)="Contact SEW-EURODRIVE Service"
+X_Value(8460)="Memory module plugged"
+X_Value_Help(8460)="Switch off the device. Remove the memory module, and switch on the device again, Set the parameter Non-volatile memory source to Any or Replaceable memory module. Switch the device off and on again"
+X_Value(8461)="Memory module removed"
+X_Value_Help(8461)="Switch off the device. Insert the memory module, and switch on the device again, Change parameter NV memory source to Internal memory. Switch the device off and on again"
+X_Value(8462)="EtherCAT(R) slave controller ..."
+X_Value_Help(8462)="Contact SEW-EURODRIVE Service"
+X_Value(8463)="Firmware configuration"
+X_Value_Help(8463)="Acknowledge the error. Doing so will update the Device Update Manager, Update the Device Update Manager"
+X_Value(8704)="Process data configuration"
+X_Value_Help(8704)="-"
+X_Value(8705)="Changed process data configur..."
+X_Value_Help(8705)="Stop the process data and make your changes. Then start the process data again, Perform a reset. Doing so will stop the process data, apply the changes, and restart the process data"
+X_Value(8960)="Function activation"
+X_Value_Help(8960)="-"
+X_Value(8961)="Activation level - invalid ac..."
+X_Value_Help(8961)="Enter the activation key again, Check the activation key, Enter the activation key for the assigned instance, Enter the activation key in the correct parameter"
+X_Value(8962)="Application level too low"
+X_Value_Help(8962)="Enter an activation key for the required application level. Refer to the parameter Application level - required level to obtain the required level"
+X_Value(8963)="Technology level too low"
+X_Value_Help(8963)="Enter an activation key for the required technology level. Refer to parameter 8438.13 Technology level - required level to obtain the required level"
+X_Value(8964)="Technology level - invalid ac..."
+X_Value_Help(8964)="Enter the activation key again, Check the activation key, Enter the activation key for the assigned instance, Enter the activation key in the correct parameter"
+X_Value(10752)="Lag error"
+X_Value_Help(10752)="-"
+X_Value(10753)="Positioning lag error"
+X_Value_Help(10753)="Check the connection of the encoder, Check the installation and connection of the position encoder, Check the wiring of encoder, motor, and line phases, Extend acceleration ramps, Set P component of position controller to a larger value, Check controlle..."
+X_Value(10754)="Jog mode lag error"
+X_Value_Help(10754)="Check the connection of the encoder, Check the installation and connection of the position encoder, Check the wiring of encoder, motor, and line phases, Extend acceleration ramps, Set P component of position controller to a larger value, Check controlle..."
+X_Value(10755)="Standard lag error"
+X_Value_Help(10755)="Check the connection of the encoder, Check the installation and connection of the position encoder, Check the wiring of encoder, motor, and line phases, Extend acceleration ramps, Set P component of position controller to a larger value, Check controlle..."
+X_Value(11264)="Power section subcomponent"
+X_Value_Help(11264)="-"
+X_Value(11266)="Overcurrent phase U"
+X_Value_Help(11266)="Eliminate the short circuit, Connect a smaller motor, Increase the ramp time, If the output stage is defective, contact SEW-EURODRIVE Service"
+X_Value(11267)="Overcurrent phase V"
+X_Value_Help(11267)="Eliminate the short circuit, Connect a smaller motor, Increase the ramp time, If the output stage is defective, contact SEW-EURODRIVE Service"
+X_Value(11268)="Overcurrent phase W"
+X_Value_Help(11268)="Eliminate the short circuit, Connect a smaller motor, Increase the ramp time, If the output stage is defective, contact SEW-EURODRIVE Service"
+X_Value(11520)="Fieldbus card"
+X_Value_Help(11520)="-"
+X_Value(11521)="No response from fieldbus int..."
+X_Value_Help(11521)="Switch the power off and on again/perform a reset, If the fault occurs repeatedly, replace the fieldbus interface or the device and send it together with the fault number to SEW-EURODRIVE. For further support, contact SEW-EURODRIVE Service"
+X_Value(11522)="Fieldbus interface - fault"
+X_Value_Help(11522)="Switch the device off and on again, If the fault occurs repeatedly, replace the fieldbus interface or the device and send it together with the fault number to SEW-EURODRIVE. For further support, contact SEW-EURODRIVE Service"
+X_Value(11523)="Process output data timeout"
+X_Value_Help(11523)="Check the communication connection between fieldbus master and fieldbus interface for interruption, Check the project planning of the fieldbus master, Adjust the fieldbus timeout monitoring"
+X_Value(11525)="Engineering interface"
+X_Value_Help(11525)="Switch the device off and on again, If the fault occurs repeatedly, replace the fieldbus interface or the device and send it together with the fault number to SEW-EURODRIVE. For further support, contact SEW-EURODRIVE Service"
+X_Value(11526)="Process data exchange faulty"
+X_Value_Help(11526)="Switch the device off and on again, If the fault occurs repeatedly, replace the fieldbus interface or the device and send it together with the fault number to SEW-EURODRIVE. For further support, contact SEW-EURODRIVE Service"
+X_Value(11527)="Invalid process output data"
+X_Value_Help(11527)="Check whether the PLC is in Stop state, Restart the PLC, Check the project planning of the fieldbus master, In the event of an error in the internal process data exchange, switch the device off and then on again"
+X_Value(11528)="Invalid parameters"
+X_Value_Help(11528)="Check the IP address parameters, Check the MAC address"
+X_Value(11529)="Fieldbus interface - warning"
+X_Value_Help(11529)="Switch the device off and on again, If the fault occurs repeatedly, replace the fieldbus interface or the device and send it together with the fault number to SEW-EURODRIVE. For further support, contact SEW-EURODRIVE Service"
+X_Value(11530)="Port statistics - Rx threshol..."
+X_Value_Help(11530)="Check the network"
+X_Value(11531)="Port statistics - Tx threshol..."
+X_Value_Help(11531)="Check the network"
+X_Value(11532)="Address conflict"
+X_Value_Help(11532)="For each fieldbus station, set an address that is unique in the system"
+X_Value(11570)="Fieldbus card - warning"
+X_Value_Help(11570)="Refer to the subcomponent fault of the fieldbus interface and take the measures required for eliminating the fault"
+X_Value(11571)="Fieldbus card - fault"
+X_Value_Help(11571)="Refer to the subcomponent fault of the fieldbus interface and take the measures required for eliminating the fault"
+X_Value(11572)="Fieldbus card - critical fault"
+X_Value_Help(11572)="Refer to the subcomponent fault of the fieldbus interface and take the measures required for eliminating the fault"
+X_Value(11776)="Safety card"
+X_Value_Help(11776)="-"
+X_Value(11777)="No response"
+X_Value_Help(11777)="Check the device assignment of basic unit and option, Check card slot and installation, and correct if necessary, Restart the device, Contact SEW-EURODRIVE Service"
+X_Value(11778)="Invalid variant"
+X_Value_Help(11778)="Remove the safety card, Use the correct safety card variant, Remove the option, Use a variant without encoder interface, Remove the option"
+X_Value(11779)="Internal communication timeout"
+X_Value_Help(11779)="Check card slot and installation, and correct if necessary. If the error is still present, contact SEW-EURODRIVE Service"
+X_Value(11826)="Warning"
+X_Value_Help(11826)="For the exact cause of the fault and for information on how to correct the cause of the problem, refer to the fault reported by the subcomponent (index 8365.3)"
+X_Value(11827)="Fault"
+X_Value_Help(11827)="For the exact cause of the fault and for information on how to correct the cause of the problem, refer to the fault reported by the subcomponent (index 8365.3)"
+X_Value(11828)="Critical fault"
+X_Value_Help(11828)="For the exact cause of the fault and for information on how to correct the cause of the problem, refer to the fault reported by the subcomponent (index 8365.3), If the jumper plug is plugged at terminal X6, remove the jumper plug"
+X_Value(12032)="Supply unit"
+X_Value_Help(12032)="-"
+X_Value(12033)="Supply unit - warning"
+X_Value_Help(12033)="For the exact cause of the fault and for information on how to correct the problem, refer to the fault signaled by the subcomponent"
+X_Value(12034)="Supply unit - standard fault"
+X_Value_Help(12034)="For the exact cause of the fault and for information on how to correct the problem, refer to the fault signaled by the subcomponent"
+X_Value(12035)="Supply unit - critical fault"
+X_Value_Help(12035)="For the exact cause of the fault and for information on how to correct the problem, refer to the fault signaled by the subcomponent"
+X_Value(12288)="Module bus"
+X_Value_Help(12288)="-"
+X_Value(12289)="Incompatible"
+X_Value_Help(12289)="Update the firmware of the module bus at the supply unit or the axis module to a compatible version"
+X_Value(12290)="Timeout"
+X_Value_Help(12290)="Check cable connections and voltage supply of module bus stations"
+X_Value(12291)="Number of module bus slaves e..."
+X_Value_Help(12291)="Reduce the number of module bus slaves to a maximum of one module bus slave"
+X_Value(12292)="CRC error"
+X_Value_Help(12292)="Restart the device, Reset the error, If the error occurs again, contact SEW-EURODRIVE Service"
+X_Value(12800)="I/O card"
+X_Value_Help(12800)="-"
+X_Value(12801)="Boot synchronization timeout"
+X_Value_Help(12801)="Check the device assignment of the basic unit and the I/O card, Check the card slot and installation of the I/O card and correct if necessary, Restart the device"
+X_Value(12802)="CRC error of FPGA driver"
+X_Value_Help(12802)="Check the card slot and installation of the I/O card and correct if necessary, Check for EMC-compliant installation, Restart the device"
+X_Value(12803)="CRC error of I/O card"
+X_Value_Help(12803)="Check the card slot and installation and correct if necessary, Check for EMC-compliant installation, Restart the device"
+X_Value(12804)="Timeout error of I/O card"
+X_Value_Help(12804)="Check the card slot and installation of the I/O card and correct if necessary, Check for EMC-compliant installation, Restart the device"
+X_Value(12805)="Watchdog error of I/O card"
+X_Value_Help(12805)="Check the card slot and installation of the I/O card and correct if necessary, Check for EMC-compliant installation, Restart the device"
+X_Value(12806)="Ready signal timeout"
+X_Value_Help(12806)="Check the card slot and installation of the I/O card and correct if necessary, Check for EMC-compliant installation, Restart the device"
+X_Value(12807)="Frame error of I/O card"
+X_Value_Help(12807)="Replace the I/O card, Replace the basic unit"
+X_Value(12808)="Invalid variant"
+X_Value_Help(12808)="Remove I/O card"
+X_Value(13056)="Analog processing"
+X_Value_Help(13056)="-"
+X_Value(13057)="Analog current input 4 mA limit"
+X_Value_Help(13057)="Check input current"
+X_Value(13058)="Voltage/current changeover"
+X_Value_Help(13058)="Change the hardware configuration or the parameter setting"
+X_Value(13312)="Ex protection function catego..."
+X_Value_Help(13312)="-"
+X_Value(13313)="Startup error"
+X_Value_Help(13313)="Perform startup"
+X_Value(13314)="Illegal system function"
+X_Value_Help(13314)="Disable impermissible functions when Ex protection function is active, such as Activate standstill current = On in the active control mode"
+X_Value(13315)="Inverter too large"
+X_Value_Help(13315)="Check the assignment of motor and inverter, Check the dimensioning of the system"
+X_Value(13316)="Parameterization of current l..."
+X_Value_Help(13316)="Parameterize the current limit characteristic again, Perform startup again"
+X_Value(13317)="Time duration exceeded f < 5 Hz"
+X_Value_Help(13317)="Check the dimensioning of the system: If speed control = FCB 05, increase the speed. If speed = 0, inhibit output stage / with stop FCBs, activate the brake function if a brake is installed"
+X_Unit_Diag_Area_End
+;---AUTO_MERGE_TAG_END_EXTERNALTEXT_EN--
+
+EndUnitDiagType;
+
+
+
+
+;The Profibus-DP slave option GenC supports different modules.
+;You can choose ONE of the following DP configurations:
+;
+Max_Module = 5
+Max_Input_Len = 32
+Max_Output_Len = 32
+Max_Data_Len = 64
+;
+;*************************************************************************
+;***           Leerplatz                                               ***
+;*************************************************************************
+Module = "Leerplatz"  0x00 ;
+1
+EndModule
+
+;*************************************************************************
+;***           1 Word Input/Output                                     ***
+;*************************************************************************
+Module = "Modul I/O (1 Wort)"   0xC0, 0xC0, 0xC0 ;
+2
+EndModule
+
+;*************************************************************************
+;***           2 Word Input/Output                                     ***
+;*************************************************************************
+Module = "Modul I/O (2 Worte)"  0xC0, 0xC1, 0xC1 ;
+3
+EndModule
+
+;*************************************************************************
+;***           3 Word Input/Output                                     ***
+;*************************************************************************
+Module = "Modul I/O (3 Worte)"  0xC0, 0xC2, 0xC2 ;
+4
+EndModule
+
+;*************************************************************************
+;***           4 Word Input/Output                                     ***
+;*************************************************************************
+Module = "Modul I/O (4 Worte)"  0xC0, 0xC3, 0xC3 ;
+5
+EndModule
+
+;*************************************************************************
+;***           5 Word Input/Output                                     ***
+;*************************************************************************
+Module = "Modul I/O (5 Worte)"  0xC0, 0xC4, 0xC4 ;
+6
+EndModule
+
+;*************************************************************************
+;***           6 Word Input/Output                                     ***
+;*************************************************************************
+Module = "Modul I/O (6 Worte)"  0xC0, 0xC5, 0xC5 ;
+7
+EndModule
+
+;*************************************************************************
+;***           7 Word Input/Output                                     ***
+;*************************************************************************
+Module = "Modul I/O (7 Worte)"  0xC0, 0xC6, 0xC6 ;
+8
+EndModule
+
+;*************************************************************************
+;***           8 Word Input/Output                                     ***
+;*************************************************************************
+Module = "Modul I/O (8 Worte)"  0xC0, 0xC7, 0xC7 ;
+9
+EndModule
+
+;*************************************************************************
+;***           9 Word Input/Output                                     ***
+;*************************************************************************
+Module = "Modul I/O (9 Worte)"  0xC0, 0xC8, 0xC8 ;
+10
+EndModule
+
+;*************************************************************************
+;***           10 Word Input/Output                                    ***
+;*************************************************************************
+Module = "Modul I/O (10 Worte)"  0xC0, 0xC9, 0xC9 ;
+11
+EndModule
+
+;*************************************************************************
+;***           11 Word Input/Output                                    ***
+;*************************************************************************
+Module = "Modul I/O (11 Worte)"  0xC0, 0xCA, 0xCA ;
+12
+EndModule
+
+;*************************************************************************
+;***           12 ord Input/Output                                    ***
+;*************************************************************************
+Module = "Modul I/O (12 Worte)"  0xC0, 0xCB, 0xCB ;
+13
+EndModule
+
+;*************************************************************************
+;***           13 Word Input/Output                                    ***
+;*************************************************************************
+Module = "Modul I/O (13 Worte)"  0xC0, 0xCC, 0xCC ;
+14
+EndModule
+
+;*************************************************************************
+;***           14 Word Input/Output                                    ***
+;*************************************************************************
+Module = "Modul I/O (14 Worte)"  0xC0, 0xCD, 0xCD ;
+15
+EndModule
+
+;*************************************************************************
+;***           15 Word Input/Output                                    ***
+;*************************************************************************
+Module = "Modul I/O (15 Worte)"  0xC0, 0xCE, 0xCE ;
+16
+EndModule
+
+;*************************************************************************
+;***           16 Word Input/Output                                    ***
+;*************************************************************************
+Module = "Modul I/O (16 Worte)"  0xC0, 0xCF, 0xCF ;
+17
+EndModule
+
+Slotdefinition
+Slot(1) = "Reserved" 1 1
+Slot(2) = "PD-Channel" 1 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17
+Slot(3) = "PD-Channel" 1 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17
+Slot(4) = "PD-Channel" 1 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17
+Slot(5) = "PD-Channel" 1 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17
+EndSlotDefinition
+

@@ -1,3 +1,7 @@
+****On 16.09.2026 - (Tia file: 09.09.2026) I noticed a bug in default speed logic the speed of Dorn is set to 0 because of the bug in network 40 (Sollwert Flanschbau #########Neu network - 15.09.2026)
+- This Bug is now fixed on 16.09.2026 with new tia portal step file of dated 15.09.2026
+
+worked on 15.09.2026:
 Flanschbau Program completely working. (#without joy stick control only with bandleister & "ghostrun" problem: when the dorn in active and maske is changed from "Flanschbau" to "Gummi" or anyother program from "Programm Vorwahl" & then returned back to "Flaschbau" the dorn gets activated from where it stopped. - This ghost problem exist only when the the bandleister is not stopped and the program is changed)
 
 

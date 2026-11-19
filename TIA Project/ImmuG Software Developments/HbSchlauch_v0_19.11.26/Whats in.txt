@@ -1,0 +1,1 @@
+GF Master/slave parameters automatically updates on H116 & H117 Sew "wagen" Drive, to update it everytime the user needs to click on "übernehmen" button in order to activate the "FB_GF_Senden_DriveSync" in Network 8 of OB1_Main

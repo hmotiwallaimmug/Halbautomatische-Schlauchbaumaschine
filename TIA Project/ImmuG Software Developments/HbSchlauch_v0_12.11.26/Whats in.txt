@@ -1,0 +1,1 @@
+DriveSync works with wagen limits. dorn keeps on moving but wagen would stop if it reached its track limits.

@@ -1,0 +1,26 @@
+﻿------------------------------------------------------------------------------------------
+CAD Data SEW-EURODRIVE 26.10.2026 10:17:16
+------------------------------------------------------------------------------------------
+Drive type                                        : KF77 DRL132MC4BE11/TF/ES7S/V 
+------------------------------------------------------------------------------------------
+CAD specification
+
+Mounting position                                 : M1
+Flange diameter                                   : 300
+Output shaft                                      : Solid shaft metr. 45x90
+Flange side                                       : A
+Shaft side                                        : A
+Screw connection of the terminal box              : metr. Winding at terminal box
+Dynamic package                                   : Dynamic package 1
+Motor protection                                  : TF = PTC temperature probe
+Indicator strip heater                            : without strip heater
+Motor current                                     : 0A...31A
+wiring diagram                                    : R13
+Brake rectifier                                   : BGE (internal)
+SBM accessories                                   : Without accessories
+Brake control                                     : -
+Brake voltage                                     : Voltage from AC 48 V or DC
+Terminal box position [°] / cable entry           : 0/X
+T-box position, forced cooling                    : 0 (R)
+Color                                             : RAL3020 Traffic Red
+------------------------------------------------------------------------------------------

@@ -1,0 +1,8 @@
+Program updated with changes in logic in dorn and wagen fbs, for drivesync SYNC activation.
+When gleichlauf is not active, then DriveSync activate and vice-versa.
+Updated HMI Variables and links to DriveSync in the "fahren" Seite. 
+
+
+Whats remaining? - Parameter Chnanneling via PLC to Wagen Drives Index's - 11116 & 11117
+
+Logic not implemented into PLC. Program upload and testing planned for 12.11.2026.

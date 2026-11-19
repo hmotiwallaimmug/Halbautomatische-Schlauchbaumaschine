@@ -1,0 +1,4 @@
+After DriveSync Comunication_OK & Inverter Ready Status bits, I did implement Jog Mode with existing Dorn & Wagen Hand Mode Joy Stick Function. I haven't yet implemented Sync function yet. The movement only allows the machine to be operated in Jog mode + or -, Also gleichlauf works.
+
+
+Problem is theres a speed cap in machine, meaning even using the foot acceleration pedal, the machine restricts going to higher speeds, but on same time on HMI the calc shows that speed values increases but the actual "ist" value gets stuck at the limited speeds like for dorn max at -+60U/m.

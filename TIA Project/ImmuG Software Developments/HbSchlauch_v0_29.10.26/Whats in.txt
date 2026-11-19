@@ -1,0 +1,3 @@
+DriveSync application software changes are made but Dorn and Wagen antrieb runs in fault mode.
+
+The SPS program compiles, but when uploaded onto machine throws dorn and wagen antrieb fault.

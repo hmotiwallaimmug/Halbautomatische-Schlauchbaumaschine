@@ -1,0 +1,6 @@
+I have tried here to implement SEW paramater channel. To an extent it works perfectly, meaning with watch table i can switch "factive" on/off or "b.service" modes (#16B01 = read #16B03 = write) - both works perfectly.
+
+I have worked on drivesync parameter channel writing from HMI - "Turm Tolerance page", linked existing parameter channel functionality with parameter channel function block. (Not uploaded the debugged code into PLC yet meaning this code doesn't guarantee of its working 100%)
+
+
+Additionally i have worked a little on HMI screens improving its UI buttons for better usability or to say as per modern practices. (Yet to be uploaded)

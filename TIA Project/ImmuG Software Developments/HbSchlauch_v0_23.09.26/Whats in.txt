@@ -1,0 +1,1 @@
+The flanschbau program and the speed limits acc to Dorn circumference calculations works just perfectly fine. Changes are also performed on hmi flanschbau fahren page - removed unwanted and added observable values like speed % and Wsoll factor (mm/s).

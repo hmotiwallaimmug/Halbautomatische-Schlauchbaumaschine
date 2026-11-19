@@ -1,0 +1,7 @@
+this project file is the first version of 12.11.2026. theres a mismatch by mistake like i wanted to edit the 13.11.2026 file during working on drivesync parameter channel but i did it by mistake in 12.11.2026 file.
+so basically 12.11.2026 is more updated than 13.11.2026.
+
+But I have archived 12.11.2026 worked file in 13.11.2026, the archive is updated but the open file here is not updated.
+
+
+I am still working on paramterchannel setup here, HMI pages for drive sync paramters i have made but not uploaded in plc yet. i am still working on paramter channel logic into the project file. The further work is continued in 17.11.2026 file.

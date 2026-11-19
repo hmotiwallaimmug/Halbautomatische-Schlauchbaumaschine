@@ -1,0 +1,7 @@
+Dorn & Wagen Drive Hardware config done succefully. Sew inverter sends back 6pd in P30 Monitor block.
+Drivesync hardware congif done. 
+
+Dorn & Wagen new profibus communication blocks mapped and returns "Communicatio_OK" = 1
+
+
+Still drive and wagen goes in error when machine starts.  

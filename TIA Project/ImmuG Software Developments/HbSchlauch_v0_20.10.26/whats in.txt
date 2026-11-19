@@ -1,0 +1,5 @@
+Working on SEW drive telegram 6word and communication blocks in fb10 net60-61 & fb12 net27-28.
+
+fb10 & fb12 are still incomplete. 
+
+Program doesn't work and if uploaded on plc with current status would risk in communication failure or machine fault behavior with abrupt settings implemented.

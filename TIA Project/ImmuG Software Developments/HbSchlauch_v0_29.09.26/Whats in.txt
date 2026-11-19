@@ -1,0 +1,6 @@
+The flanschbau program and the speed limits acc to Dorn circumference calculations works just perfectly fine. Changes are also performed on hmi flanschbau fahren page - removed unwanted and added observable values like speed % and Wsoll factor (mm/s).
+
+continuation of above.
+The flanschbau function speed limit is set to 500.00 (31.57 U/min) and independent of SPS safety Max factor. 
+
+HMI: on the parameter pages renamed some of the program & parameter names. 
